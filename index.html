@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#8c9b83">
 <meta name="description" content="나만의 영어 단어장 VOCAB NOTE">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>VOCAB NOTE</title>
 
 <style>
@@ -16,7 +16,8 @@
 :root{--bg:#f7f4ef;--card:#fffefa;--green:#8c9b83;--dark:#53634d;--text:#343a32;--muted:#92958c;--line:#e9e6df;--soft:#edf0e9;--red:#c87970}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Noto Sans KR',sans-serif;padding-bottom:90px}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{padding:25px 22px 15px;max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:21px;font-weight:700;letter-spacing:1.5px;color:var(--dark)}
 .header-sub{font-size:11px;color:var(--muted);margin-top:4px}
@@ -85,508 +86,559 @@ label{display:block;font-size:12px;font-weight:600;margin:14px 0 7px}
 .setting-row:last-child{border:0}.setting-row select{max-width:150px}
 .toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#394638;color:white;padding:11px 18px;border-radius:20px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30}
 .toast.show{opacity:1}
-@media(max-width:480px){main{padding-left:14px;padding-right:14px}.stats{gap:7px}.stat{padding:13px 5px}.stat strong{font-size:20px}.form-grid{grid-template-columns:1fr;gap:0}.word-actions{flex-direction:column}}
+@media(max-width:480px){
+main{padding-left:14px;padding-right:14px}
+.stats{gap:7px}.stat{padding:13px 5px}.stat strong{font-size:20px}
+.form-grid{grid-template-columns:1fr;gap:0}
+.word-actions{flex-direction:column}
+}
 </style>
 </head>
 
 <body>
 <header>
-  <div>
-    <div class="logo">VOCAB NOTE</div>
-    <div class="header-sub">MY ENGLISH VOCABULARY</div>
-  </div>
-  <button class="icon-btn" onclick="showPage('settings')">⚙</button>
+<div>
+<div class="logo">VOCAB NOTE</div>
+<div class="header-sub">MY ENGLISH VOCABULARY</div>
+</div>
+<button class="icon-btn" onclick="showPage('settings')">⚙</button>
 </header>
 
 <main>
 <section id="home" class="page active">
-  <div class="hero">
-    <div class="hero-small">YOUR DAILY STUDY</div>
-    <h2>오늘의 영어 공부</h2>
-    <p>조금씩 쌓아가는 나만의 영어 단어장</p>
-    <div style="margin-top:20px"><button class="btn" onclick="showPage('memorize')">암기 시작하기 →</button></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong id="homeTotal">0</strong><span>전체 단어</span></div>
-    <div class="stat"><strong id="homeKnown">0</strong><span>암기 완료</span></div>
-    <div class="stat"><strong id="homeUnknown">0</strong><span>미암기</span></div>
-  </div>
-  <div class="card">
-    <div class="section-title">나의 학습 현황</div>
-    <div style="display:flex;justify-content:space-between;font-size:12px"><span>암기 진행률</span><strong id="progressText">0%</strong></div>
-    <div class="progress-bg"><div class="progress" id="homeProgress"></div></div>
-    <p style="font-size:11px;color:var(--muted);margin:12px 0 0">단어를 암기 완료로 표시하면 진행률에 반영돼.</p>
-  </div>
-  <div class="card">
-    <div class="section-title">빠른 메뉴</div>
-    <div class="form-grid">
-      <button class="btn btn-light" onclick="showPage('words')">＋ 단어 등록</button>
-      <button class="btn btn-light" onclick="showPage('quiz')">✎ 테스트 하기</button>
-    </div>
-  </div>
-  <div class="card"><div class="section-title">최근 등록한 단어</div><div id="recentWords"></div></div>
+<div class="hero">
+<div class="hero-small">YOUR DAILY STUDY</div>
+<h2>오늘의 영어 공부</h2>
+<p>조금씩 쌓아가는 나만의 영어 단어장</p>
+<div style="margin-top:20px"><button class="btn" onclick="showPage('memorize')">암기 시작하기 →</button></div>
+</div>
+<div class="stats">
+<div class="stat"><strong id="homeTotal">0</strong><span>전체 단어</span></div>
+<div class="stat"><strong id="homeKnown">0</strong><span>암기 완료</span></div>
+<div class="stat"><strong id="homeUnknown">0</strong><span>미암기</span></div>
+</div>
+<div class="card">
+<div class="section-title">나의 학습 현황</div>
+<div style="display:flex;justify-content:space-between;font-size:12px"><span>암기 진행률</span><strong id="progressText">0%</strong></div>
+<div class="progress-bg"><div class="progress" id="homeProgress"></div></div>
+<p style="font-size:11px;color:var(--muted);margin:12px 0 0">단어를 암기 완료로 표시하면 진행률에 반영돼.</p>
+</div>
+<div class="card">
+<div class="section-title">빠른 메뉴</div>
+<div class="form-grid">
+<button class="btn btn-light" onclick="showPage('words')">＋ 단어 등록</button>
+<button class="btn btn-light" onclick="showPage('quiz')">✎ 테스트 하기</button>
+</div>
+</div>
+<div class="card"><div class="section-title">최근 등록한 단어</div><div id="recentWords"></div></div>
 </section>
 
 <section id="words" class="page">
-  <h1>나의 단어장</h1>
-  <div class="subtitle">단어를 직접 등록하고 관리해 보세요.</div>
-  <div class="card">
-    <div class="section-title" id="formTitle">새로운 단어 등록</div>
-    <input type="hidden" id="editId">
-    <label>영어 단어 *</label>
-    <input id="english" placeholder="예: opportunity">
-    <label>한국어 뜻 *</label>
-    <input id="meaning" placeholder="예: 기회">
-    <label>단어장 이름</label>
-    <input id="book" placeholder="예: 수능 필수 단어">
-    <div style="display:flex;gap:8px;margin-top:18px">
-      <button class="btn full" onclick="saveWord()">저장하기</button>
-      <button class="btn btn-light" onclick="resetForm()">초기화</button>
-    </div>
-  </div>
-  <div class="section-title">등록된 단어 <span id="wordCount" style="color:var(--muted)"></span></div>
-  <input id="search" placeholder="단어 또는 뜻 검색..." oninput="renderWords()" style="margin-bottom:12px">
-  <div class="filter-row">
-    <select id="bookFilter" onchange="renderWords()"><option value="">모든 단어장</option></select>
-    <select id="statusFilter" onchange="renderWords()">
-      <option value="">전체 상태</option><option value="known">암기 완료</option><option value="unknown">미암기</option><option value="favorite">즐겨찾기</option>
-    </select>
-  </div>
-  <div id="wordList" class="word-list"></div>
+<h1>나의 단어장</h1>
+<div class="subtitle">단어를 직접 등록하고 관리해 보세요.</div>
+<div class="card">
+<div class="section-title" id="formTitle">새로운 단어 등록</div>
+<input type="hidden" id="editId">
+<label>영어 단어 *</label>
+<input id="english" placeholder="예: opportunity">
+<label>한국어 뜻 *</label>
+<input id="meaning" placeholder="예: 기회">
+<label>단어장 이름</label>
+<input id="book" placeholder="예: 수능 필수 단어">
+<div style="display:flex;gap:8px;margin-top:18px">
+<button class="btn full" onclick="saveWord()">저장하기</button>
+<button class="btn btn-light" onclick="resetForm()">초기화</button>
+</div>
+</div>
+<div class="section-title">등록된 단어 <span id="wordCount" style="color:var(--muted)"></span></div>
+<input id="search" placeholder="단어 또는 뜻 검색..." oninput="renderWords()" style="margin-bottom:12px">
+<div class="filter-row">
+<select id="bookFilter" onchange="renderWords()"><option value="">모든 단어장</option></select>
+<select id="statusFilter" onchange="renderWords()">
+<option value="">전체 상태</option><option value="known">암기 완료</option><option value="unknown">미암기</option><option value="favorite">즐겨찾기</option>
+</select>
+</div>
+<div id="wordList" class="word-list"></div>
 </section>
 
 <section id="memorize" class="page">
-  <h1>단어 암기</h1>
-  <div class="subtitle">단어를 보고 뜻을 떠올려 보세요.</div>
-  <div class="card">
-    <div class="filter-row">
-      <select id="studyBook"><option value="">모든 단어장</option></select>
-      <select id="studyMode">
-        <option value="all">전체 단어</option><option value="unknown">미암기 단어</option><option value="favorite">즐겨찾기</option><option value="random">무작위 순서</option>
-      </select>
-    </div>
-    <button class="btn full" onclick="startStudy()">학습 시작</button>
-  </div>
-  <div id="studyArea" class="hidden">
-    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:15px 3px">
-      <span id="studyCount">1 / 1</span><span id="studyBookName"></span>
-    </div>
-    <div class="card study-card" id="studyCard" onclick="toggleStudyReveal()" role="button" tabindex="0" aria-label="카드를 터치해 뜻 확인하기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudyReveal()}">
-      <div class="study-word" id="studyWord"></div>
-      <button class="btn btn-light btn-small" onclick="event.stopPropagation();speakWord()" style="margin-top:13px">🔊 발음 듣기</button>
-      <div id="studyAnswer" class="study-answer hidden"><div class="study-meaning" id="studyMeaning"></div></div>
-      <div id="studyHint" style="margin-top:24px;color:var(--muted);font-size:12px">카드를 터치하면 뜻이 나타나요 ↓</div>
-    </div>
-    <div class="study-buttons hidden" id="studyButtons">
-      <button class="btn btn-light" onclick="studyNext(false)">다시 복습</button>
-      <button class="btn" onclick="studyNext(true)">암기 완료</button>
-    </div>
-    <button class="btn btn-light full" onclick="showPage('words')" style="margin-top:10px">단어장으로 돌아가기</button>
-  </div>
-  <div id="studyEmpty" class="card empty">학습할 단어가 없어. 단어를 먼저 등록해 줘!</div>
+<h1>단어 암기</h1>
+<div class="subtitle">단어를 보고 뜻을 떠올려 보세요.</div>
+<div class="card">
+<div class="filter-row">
+<select id="studyBook"><option value="">모든 단어장</option></select>
+<select id="studyMode">
+<option value="all">전체 단어</option><option value="unknown">미암기 단어</option><option value="favorite">즐겨찾기</option><option value="random">무작위 순서</option>
+</select>
+</div>
+<button class="btn full" onclick="startStudy()">학습 시작</button>
+</div>
+<div id="studyArea" class="hidden">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:15px 3px">
+<span id="studyCount">1 / 1</span><span id="studyBookName"></span>
+</div>
+<div class="card study-card" id="studyCard" onclick="toggleStudyReveal()" role="button" tabindex="0" aria-label="카드를 터치해 뜻 확인하기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStudyReveal()}">
+<div class="study-word" id="studyWord"></div>
+<button class="btn btn-light btn-small" onclick="event.stopPropagation();speakWord()" style="margin-top:13px">🔊 발음 듣기</button>
+<div id="studyAnswer" class="study-answer hidden"><div class="study-meaning" id="studyMeaning"></div></div>
+<div id="studyHint" style="margin-top:24px;color:var(--muted);font-size:12px">카드를 터치하면 뜻이 나타나요 ↓</div>
+</div>
+<div class="study-buttons hidden" id="studyButtons">
+<button class="btn btn-light" onclick="studyNext(false)">다시 복습</button>
+<button class="btn" onclick="studyNext(true)">암기 완료</button>
+</div>
+<button class="btn btn-light full" onclick="showPage('words')" style="margin-top:10px">단어장으로 돌아가기</button>
+</div>
+<div id="studyEmpty" class="card empty">학습할 단어가 없어. 단어를 먼저 등록해 줘!</div>
 </section>
 
 <section id="quiz" class="page">
-  <h1>단어 테스트</h1>
-  <div class="subtitle">다양한 방식으로 단어를 확인해 보세요.</div>
-  <div id="quizSetup" class="card">
-    <div class="section-title">테스트 설정</div>
-    <label>테스트 유형</label>
-    <select id="quizType">
-      <option value="enko">영어 → 한국어 (직접 입력)</option>
-      <option value="koen">한국어 → 영어 (직접 입력)</option>
-      <option value="choice">영어 → 한국어 (객관식, 최대 6개)</option>
-      <option value="koenchoice">한국어 → 영어 (객관식, 최대 6개)</option>
-    </select>
-    <label>단어장</label>
-    <select id="quizBook"><option value="">전체 단어</option></select>
-    <label>문제 수</label>
-    <select id="quizCount">
-      <option value="5">5문제</option><option value="10" selected>10문제</option><option value="20">20문제</option><option value="all">전체</option>
-    </select>
-    <label>암기 완료 단어</label>
-    <select id="quizKnown"><option value="all">모두 포함</option><option value="unknown">미암기 단어만</option></select>
-    <button class="btn full" style="margin-top:20px" onclick="startQuiz()">테스트 시작</button>
-  </div>
-  <div id="quizArea" class="card hidden">
-    <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span id="quizProgress">1 / 10</span><span id="quizScore">정답 0</span></div>
-    <div class="progress-bg"><div class="progress" id="quizBar"></div></div>
-    <div class="quiz-question" id="quizQuestion"></div>
-    <div id="quizChoices"></div>
-    <div id="quizInputArea">
-      <input id="quizAnswer" placeholder="정답을 입력하세요" onkeydown="if(event.key==='Enter')submitAnswer()">
-      <button class="btn full" style="margin-top:10px" onclick="submitAnswer()">정답 확인</button>
-    </div>
-    <div id="quizFeedback" class="hidden" style="text-align:center;padding:18px;font-size:14px"></div>
-    <button id="nextQuestionBtn" class="btn full hidden" onclick="nextQuestion()">다음 문제 →</button>
-  </div>
-  <div id="quizResult" class="card hidden"></div>
-  <div id="wrongList" class="card hidden"></div>
+<h1>단어 테스트</h1>
+<div class="subtitle">다양한 방식으로 단어를 확인해 보세요.</div>
+<div id="quizSetup" class="card">
+<div class="section-title">테스트 설정</div>
+<label>테스트 유형</label>
+<select id="quizType">
+<option value="enko">영어 → 한국어 (직접 입력)</option>
+<option value="koen">한국어 → 영어 (직접 입력)</option>
+<option value="choice">영어 → 한국어 (객관식, 최대 6개)</option>
+<option value="koenchoice">한국어 → 영어 (객관식, 최대 6개)</option>
+</select>
+<label>단어장</label>
+<select id="quizBook"><option value="">전체 단어</option></select>
+<label>문제 수</label>
+<select id="quizCount">
+<option value="5">5문제</option><option value="10" selected>10문제</option><option value="20">20문제</option><option value="all">전체</option>
+</select>
+<label>암기 완료 단어</label>
+<select id="quizKnown"><option value="all">모두 포함</option><option value="unknown">미암기 단어만</option></select>
+<button class="btn full" style="margin-top:20px" onclick="startQuiz()">테스트 시작</button>
+</div>
+<div id="quizArea" class="card hidden">
+<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span id="quizProgress">1 / 10</span><span id="quizScore">정답 0</span></div>
+<div class="progress-bg"><div class="progress" id="quizBar"></div></div>
+<div class="quiz-question" id="quizQuestion"></div>
+<div id="quizChoices"></div>
+<div id="quizInputArea">
+<input id="quizAnswer" placeholder="정답을 입력하세요" onkeydown="if(event.key==='Enter')submitAnswer()">
+<button class="btn full" style="margin-top:10px" onclick="submitAnswer()">정답 확인</button>
+</div>
+<div id="quizFeedback" class="hidden" style="text-align:center;padding:18px;font-size:14px"></div>
+<button id="nextQuestionBtn" class="btn full hidden" onclick="nextQuestion()">다음 문제 →</button>
+</div>
+<div id="quizResult" class="card hidden"></div>
+<div id="wrongList" class="card hidden"></div>
 </section>
 
 <section id="records" class="page">
-  <h1>학습 기록</h1><div class="subtitle">지금까지의 학습 과정을 확인해 보세요.</div>
-  <div class="stats">
-    <div class="stat"><strong id="recordTotal">0</strong><span>전체 단어</span></div>
-    <div class="stat"><strong id="recordKnown">0</strong><span>암기 완료</span></div>
-    <div class="stat"><strong id="recordAccuracy">0%</strong><span>테스트 정답률</span></div>
-  </div>
-  <div class="card">
-    <div class="section-title">학습 현황</div>
-    <div class="record-row"><span>전체 학습한 단어</span><strong id="recordStudied">0개</strong></div>
-    <div class="record-row"><span>암기 완료</span><strong id="recordKnown2">0개</strong></div>
-    <div class="record-row"><span>다시 복습할 단어</span><strong id="recordReview">0개</strong></div>
-    <div class="record-row"><span>테스트 횟수</span><strong id="recordTests">0회</strong></div>
-    <div class="record-row"><span>누적 정답 / 문제</span><strong id="recordScore">0 / 0</strong></div>
-  </div>
-  <div class="card"><div class="section-title">최근 테스트 기록</div><div id="testHistory"></div></div>
-  <div class="card"><div class="section-title">자주 틀린 단어</div><div id="wrongWords"></div></div>
+<h1>학습 기록</h1><div class="subtitle">지금까지의 학습 과정을 확인해 보세요.</div>
+<div class="stats">
+<div class="stat"><strong id="recordTotal">0</strong><span>전체 단어</span></div>
+<div class="stat"><strong id="recordKnown">0</strong><span>암기 완료</span></div>
+<div class="stat"><strong id="recordAccuracy">0%</strong><span>테스트 정답률</span></div>
+</div>
+<div class="card">
+<div class="section-title">학습 현황</div>
+<div class="record-row"><span>전체 학습한 단어</span><strong id="recordStudied">0개</strong></div>
+<div class="record-row"><span>암기 완료</span><strong id="recordKnown2">0개</strong></div>
+<div class="record-row"><span>다시 복습할 단어</span><strong id="recordReview">0개</strong></div>
+<div class="record-row"><span>테스트 횟수</span><strong id="recordTests">0회</strong></div>
+<div class="record-row"><span>누적 정답 / 문제</span><strong id="recordScore">0 / 0</strong></div>
+</div>
+<div class="card"><div class="section-title">최근 테스트 기록</div><div id="testHistory"></div></div>
+<div class="card"><div class="section-title">자주 틀린 단어</div><div id="wrongWords"></div></div>
 </section>
 
 <section id="settings" class="page">
-  <h1>설정</h1><div class="subtitle">나에게 맞는 학습 환경을 만들어 보세요.</div>
-  <div class="card">
-    <div class="section-title">학습 설정</div>
-    <div class="setting-row"><span>하루 학습 목표</span><select id="dailyGoal" onchange="saveSettings()"><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option><option value="50">50개</option></select></div>
-  </div>
-  <div class="card">
-    <div class="section-title">데이터 관리</div>
-    <p style="font-size:12px;color:var(--muted);line-height:1.7">단어와 학습 기록은 현재 브라우저에 저장돼. 브라우저 데이터를 삭제하거나 다른 기기를 사용하면 데이터가 자동으로 이동하지 않아. 정기적으로 백업해 줘.</p>
-    <button class="btn full" onclick="exportData()">데이터 백업하기</button>
-    <label>백업 파일 불러오기</label>
-    <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
-    <button class="btn btn-red full" style="margin-top:20px" onclick="resetAll()">모든 데이터 초기화</button>
-  </div>
-  <div style="text-align:center;color:var(--muted);font-size:11px;padding:15px">VOCAB NOTE · MY ENGLISH VOCABULARY</div>
+<h1>설정</h1><div class="subtitle">나에게 맞는 학습 환경을 만들어 보세요.</div>
+<div class="card">
+<div class="section-title">학습 설정</div>
+<div class="setting-row"><span>하루 학습 목표</span><select id="dailyGoal" onchange="saveSettings()"><option value="10">10개</option><option value="20">20개</option><option value="30">30개</option><option value="50">50개</option></select></div>
+</div>
+<div class="card">
+<div class="section-title">데이터 관리</div>
+<p style="font-size:12px;color:var(--muted);line-height:1.7">단어와 학습 기록은 현재 브라우저에 저장돼. 브라우저 데이터를 삭제하거나 다른 기기를 사용하면 데이터가 자동으로 이동하지 않아. 정기적으로 백업해 줘.</p>
+<button class="btn full" onclick="exportData()">데이터 백업하기</button>
+<label>백업 파일 불러오기</label>
+<input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
+<button class="btn btn-red full" style="margin-top:20px" onclick="resetAll()">모든 데이터 초기화</button>
+</div>
+<div style="text-align:center;color:var(--muted);font-size:11px;padding:15px">VOCAB NOTE · MY ENGLISH VOCABULARY</div>
 </section>
 </main>
 
 <nav class="bottom-nav"><div class="nav-inner">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>홈</button>
-  <button class="nav-btn" data-page="words" onclick="showPage('words')"><span>▤</span>단어장</button>
-  <button class="nav-btn" data-page="memorize" onclick="showPage('memorize')"><span>◉</span>암기</button>
-  <button class="nav-btn" data-page="quiz" onclick="showPage('quiz')"><span>✎</span>테스트</button>
-  <button class="nav-btn" data-page="records" onclick="showPage('records')"><span>▥</span>기록</button>
+<button class="nav-btn active" data-page="home" onclick="showPage('home')"><span>⌂</span>홈</button>
+<button class="nav-btn" data-page="words" onclick="showPage('words')"><span>▤</span>단어장</button>
+<button class="nav-btn" data-page="memorize" onclick="showPage('memorize')"><span>◉</span>암기</button>
+<button class="nav-btn" data-page="quiz" onclick="showPage('quiz')"><span>✎</span>테스트</button>
+<button class="nav-btn" data-page="records" onclick="showPage('records')"><span>▥</span>기록</button>
 </div></nav>
 <div class="toast" id="toast"></div>
 
 <script>
 const STORAGE_KEY='vocab-note-v1';
 let data={words:[],history:[],totalCorrect:0,totalQuestions:0,settings:{goal:20}};
+
 function loadData(){
-  try{
-    const saved=localStorage.getItem(STORAGE_KEY);
-    if(saved){
-      const parsed=JSON.parse(saved);
-      data={...data,...parsed};
-      if(!Array.isArray(data.words))data.words=[];
-      if(!Array.isArray(data.history))data.history=[];
-      data.settings={goal:20,...(data.settings||{})};
-      // 이전 버전의 난이도·품사·예문 데이터는 표시하지 않고 기존 단어만 유지
-      data.words=data.words.map(w=>({...w,book:w.book||'기본 단어장'}));
-    }
-  }catch(e){console.error(e)}
+try{
+const saved=localStorage.getItem(STORAGE_KEY);
+if(saved){
+const parsed=JSON.parse(saved);
+data={...data,...parsed};
+if(!Array.isArray(data.words))data.words=[];
+if(!Array.isArray(data.history))data.history=[];
+data.settings={goal:20,...(data.settings||{})};
+data.words=data.words.map(w=>({...w,book:w.book||'기본 단어장'}));
+}
+}catch(e){console.error(e)}
 }
 function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));updateAll()}
 function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2000)}
-function showPage(page){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(page).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  if(page==='home')renderHome();
-  if(page==='words')renderWords();
-  if(page==='records')renderRecords();
-  if(page==='settings')renderSettings();
-  if(page==='memorize'||page==='quiz')refreshBookOptions();
-  window.scrollTo(0,0);
+function toast(message){
+const el=document.getElementById('toast');
+el.textContent=message;el.classList.add('show');
+setTimeout(()=>el.classList.remove('show'),2000);
 }
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+if(page==='home')renderHome();
+if(page==='words')renderWords();
+if(page==='records')renderRecords();
+if(page==='settings')renderSettings();
+if(page==='memorize'||page==='quiz')refreshBookOptions();
+window.scrollTo(0,0);
+}
+
 function saveWord(){
-  const english=document.getElementById('english').value.trim();
-  const meaning=document.getElementById('meaning').value.trim();
-  if(!english||!meaning){toast('영어 단어와 한국어 뜻을 입력해 줘.');return}
-  const editId=document.getElementById('editId').value;
-  const existing=data.words.find(w=>w.id===editId);
-  const word={
-    id:editId||makeId(),english,meaning,
-    book:document.getElementById('book').value.trim()||'기본 단어장',
-    known:existing?existing.known:false,
-    favorite:existing?existing.favorite:false,
-    wrong:existing?existing.wrong:0,
-    studied:existing?existing.studied:0,
-    created:existing?existing.created:Date.now()
-  };
-  if(existing){Object.assign(existing,word);toast('단어를 수정했어.')}
-  else{data.words.push(word);toast('단어를 등록했어.')}
-  resetForm();saveData();renderWords();
+const english=document.getElementById('english').value.trim();
+const meaning=document.getElementById('meaning').value.trim();
+if(!english||!meaning){toast('영어 단어와 한국어 뜻을 입력해 줘.');return}
+const editId=document.getElementById('editId').value;
+const existing=data.words.find(w=>w.id===editId);
+const word={
+id:editId||makeId(),english,meaning,
+book:document.getElementById('book').value.trim()||'기본 단어장',
+known:existing?existing.known:false,
+favorite:existing?existing.favorite:false,
+wrong:existing?existing.wrong:0,
+studied:existing?existing.studied:0,
+created:existing?existing.created:Date.now()
+};
+if(existing){Object.assign(existing,word);toast('단어를 수정했어.')}
+else{data.words.push(word);toast('단어를 등록했어.')}
+resetForm();saveData();renderWords();
 }
 function resetForm(){
-  ['editId','english','meaning','book'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('formTitle').textContent='새로운 단어 등록';
+['editId','english','meaning','book'].forEach(id=>document.getElementById(id).value='');
+document.getElementById('formTitle').textContent='새로운 단어 등록';
 }
 function editWord(id){
-  const w=data.words.find(x=>x.id===id);if(!w)return;
-  document.getElementById('editId').value=w.id;
-  document.getElementById('english').value=w.english;
-  document.getElementById('meaning').value=w.meaning;
-  document.getElementById('book').value=w.book||'';
-  document.getElementById('formTitle').textContent='단어 수정';
-  window.scrollTo(0,0);
+const w=data.words.find(x=>x.id===id);if(!w)return;
+document.getElementById('editId').value=w.id;
+document.getElementById('english').value=w.english;
+document.getElementById('meaning').value=w.meaning;
+document.getElementById('book').value=w.book||'';
+document.getElementById('formTitle').textContent='단어 수정';
+window.scrollTo(0,0);
 }
 function deleteWord(id){
-  if(!confirm('이 단어를 삭제할까?'))return;
-  data.words=data.words.filter(w=>w.id!==id);saveData();renderWords();toast('삭제했어.');
+if(!confirm('이 단어를 삭제할까?'))return;
+data.words=data.words.filter(w=>w.id!==id);
+saveData();renderWords();toast('삭제했어.');
 }
 function toggleFavorite(id){
-  const w=data.words.find(x=>x.id===id);if(!w)return;
-  w.favorite=!w.favorite;saveData();renderWords();
+const w=data.words.find(x=>x.id===id);if(!w)return;
+w.favorite=!w.favorite;saveData();renderWords();
 }
 function renderWords(){
-  const search=(document.getElementById('search')?.value||'').toLowerCase();
-  const book=document.getElementById('bookFilter')?.value||'';
-  const status=document.getElementById('statusFilter')?.value||'';
-  const list=data.words.filter(w=>(w.english||'').toLowerCase().includes(search)||(w.meaning||'').toLowerCase().includes(search))
-    .filter(w=>(!book||w.book===book)&&(!status||(status==='known'&&w.known)||(status==='unknown'&&!w.known)||(status==='favorite'&&w.favorite)));
-  document.getElementById('wordCount').textContent='('+list.length+')';
-  document.getElementById('wordList').innerHTML=list.length?list.map(w=>`
-    <div class="word-row"><div style="min-width:0">
-      <div class="word-en">${escapeHTML(w.english)}</div>
-      <div class="word-ko">${escapeHTML(w.meaning)}</div>
-      <div class="word-meta">${escapeHTML(w.book)} ${w.known?'· 암기 완료':''}</div>
-    </div><div class="word-actions">
-      <button class="icon-btn ${w.favorite?'favorite':''}" onclick="toggleFavorite('${w.id}')">${w.favorite?'★':'☆'}</button>
-      <button class="icon-btn" onclick="editWord('${w.id}')">수정</button>
-      <button class="icon-btn" onclick="deleteWord('${w.id}')">삭제</button>
-    </div></div>`).join(''):'<div class="empty">등록된 단어가 없어.</div>';
-  refreshBookOptions();
+const search=(document.getElementById('search')?.value||'').toLowerCase();
+const book=document.getElementById('bookFilter')?.value||'';
+const status=document.getElementById('statusFilter')?.value||'';
+const list=data.words.filter(w=>(w.english||'').toLowerCase().includes(search)||(w.meaning||'').toLowerCase().includes(search))
+.filter(w=>(!book||w.book===book)&&(!status||(status==='known'&&w.known)||(status==='unknown'&&!w.known)||(status==='favorite'&&w.favorite)));
+document.getElementById('wordCount').textContent='('+list.length+')';
+document.getElementById('wordList').innerHTML=list.length?list.map(w=>`
+<div class="word-row"><div style="min-width:0">
+<div class="word-en">${escapeHTML(w.english)}</div>
+<div class="word-ko">${escapeHTML(w.meaning)}</div>
+<div class="word-meta">${escapeHTML(w.book)} ${w.known?'· 암기 완료':''}</div>
+</div><div class="word-actions">
+<button class="icon-btn ${w.favorite?'favorite':''}" onclick="toggleFavorite('${w.id}')">${w.favorite?'★':'☆'}</button>
+<button class="icon-btn" onclick="editWord('${w.id}')">수정</button>
+<button class="icon-btn" onclick="deleteWord('${w.id}')">삭제</button>
+</div></div>`).join(''):'<div class="empty">등록된 단어가 없어.</div>';
+refreshBookOptions();
 }
 function getBooks(){return [...new Set(data.words.map(w=>w.book||'기본 단어장'))].sort()}
 function refreshBookOptions(){
-  const books=getBooks();
-  ['bookFilter','studyBook','quizBook'].forEach(id=>{
-    const el=document.getElementById(id);if(!el)return;
-    const old=el.value;
-    const first=id==='quizBook'?'전체 단어':'모든 단어장';
-    el.innerHTML=`<option value="">${first}</option>`+books.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');
-    if(books.includes(old))el.value=old;
-  });
+const books=getBooks();
+['bookFilter','studyBook','quizBook'].forEach(id=>{
+const el=document.getElementById(id);if(!el)return;
+const old=el.value;
+const first=id==='quizBook'?'전체 단어':'모든 단어장';
+el.innerHTML=`<option value="">${first}</option>`+books.map(b=>`<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`).join('');
+if(books.includes(old))el.value=old;
+});
 }
 
 /* 암기 */
 let studyList=[],studyIndex=0,currentStudy=null;
 function startStudy(){
-  const book=document.getElementById('studyBook').value;
-  const mode=document.getElementById('studyMode').value;
-  studyList=data.words.filter(w=>(!book||w.book===book)&&(mode!=='unknown'||!w.known)&&(mode!=='favorite'||w.favorite));
-  if(mode==='random')studyList.sort(()=>Math.random()-.5);
-  if(!studyList.length){toast('학습할 단어가 없어.');return}
-  studyIndex=0;
-  document.getElementById('studyArea').classList.remove('hidden');
-  document.getElementById('studyEmpty').classList.add('hidden');
-  showStudyWord();
+const book=document.getElementById('studyBook').value;
+const mode=document.getElementById('studyMode').value;
+studyList=data.words.filter(w=>(!book||w.book===book)&&(mode!=='unknown'||!w.known)&&(mode!=='favorite'||w.favorite));
+if(mode==='random')studyList.sort(()=>Math.random()-.5);
+if(!studyList.length){toast('학습할 단어가 없어.');return}
+studyIndex=0;
+document.getElementById('studyArea').classList.remove('hidden');
+document.getElementById('studyEmpty').classList.add('hidden');
+showStudyWord();
 }
 function showStudyWord(){
-  if(studyIndex>=studyList.length){
-    document.getElementById('studyArea').classList.add('hidden');
-    document.getElementById('studyEmpty').classList.remove('hidden');
-    document.getElementById('studyEmpty').textContent='오늘의 학습을 마쳤어! 수고했어.';
-    return;
-  }
-  currentStudy=studyList[studyIndex];
-  document.getElementById('studyCount').textContent=(studyIndex+1)+' / '+studyList.length;
-  document.getElementById('studyBookName').textContent=currentStudy.book;
-  document.getElementById('studyWord').textContent=currentStudy.english;
-  document.getElementById('studyMeaning').textContent=currentStudy.meaning;
-  document.getElementById('studyAnswer').classList.add('hidden');
-  document.getElementById('studyButtons').classList.add('hidden');
-  document.getElementById('studyHint').classList.remove('hidden');
+if(studyIndex>=studyList.length){
+document.getElementById('studyArea').classList.add('hidden');
+document.getElementById('studyEmpty').classList.remove('hidden');
+document.getElementById('studyEmpty').textContent='오늘의 학습을 마쳤어! 수고했어.';
+return;
+}
+currentStudy=studyList[studyIndex];
+document.getElementById('studyCount').textContent=(studyIndex+1)+' / '+studyList.length;
+document.getElementById('studyBookName').textContent=currentStudy.book;
+document.getElementById('studyWord').textContent=currentStudy.english;
+document.getElementById('studyMeaning').textContent=currentStudy.meaning;
+document.getElementById('studyAnswer').classList.add('hidden');
+document.getElementById('studyButtons').classList.add('hidden');
+document.getElementById('studyHint').classList.remove('hidden');
 }
 function toggleStudyReveal(){
-  if(!currentStudy)return;
-  const answer=document.getElementById('studyAnswer');
-  const opening=answer.classList.contains('hidden');
-  answer.classList.toggle('hidden',!opening);
-  document.getElementById('studyHint').classList.toggle('hidden',opening);
-  document.getElementById('studyButtons').classList.toggle('hidden',!opening);
+if(!currentStudy)return;
+const answer=document.getElementById('studyAnswer');
+const opening=answer.classList.contains('hidden');
+answer.classList.toggle('hidden',!opening);
+document.getElementById('studyHint').classList.toggle('hidden',opening);
+document.getElementById('studyButtons').classList.toggle('hidden',!opening);
 }
 function studyNext(known){
-  if(!currentStudy)return;
-  currentStudy.studied=(currentStudy.studied||0)+1;
-  currentStudy.known=known;
-  saveData();studyIndex++;showStudyWord();
+if(!currentStudy)return;
+currentStudy.studied=(currentStudy.studied||0)+1;
+currentStudy.known=known;
+saveData();studyIndex++;showStudyWord();
 }
 function speakWord(){
-  if(!currentStudy)return;
-  if(!('speechSynthesis'in window)){toast('이 브라우저에서는 음성 기능을 지원하지 않아.');return}
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(currentStudy.english);
-  utterance.lang='en-US';utterance.rate=.85;speechSynthesis.speak(utterance);
+if(!currentStudy)return;
+if(!('speechSynthesis'in window)){toast('이 브라우저에서는 음성 기능을 지원하지 않아.');return}
+speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(currentStudy.english);
+utterance.lang='en-US';utterance.rate=.85;speechSynthesis.speak(utterance);
 }
 
 /* 테스트 */
 let quizList=[],quizIndex=0,quizCorrect=0,quizWrong=[],quizAnswered=false,quizTypeNow='';
 function startQuiz(){
-  const book=document.getElementById('quizBook').value;
-  const known=document.getElementById('quizKnown').value;
-  quizTypeNow=document.getElementById('quizType').value;
-  quizList=data.words.filter(w=>(!book||w.book===book)&&(known!=='unknown'||!w.known));
-  quizList.sort(()=>Math.random()-.5);
-  const count=document.getElementById('quizCount').value;
-  if(count!=='all')quizList=quizList.slice(0,Number(count));
-  if(!quizList.length){toast('조건에 맞는 단어가 없어.');return}
-  quizIndex=0;quizCorrect=0;quizWrong=[];
-  document.getElementById('quizSetup').classList.add('hidden');
-  document.getElementById('quizResult').classList.add('hidden');
-  document.getElementById('wrongList').classList.add('hidden');
-  document.getElementById('quizArea').classList.remove('hidden');
-  showQuestion();
+const book=document.getElementById('quizBook').value;
+const known=document.getElementById('quizKnown').value;
+quizTypeNow=document.getElementById('quizType').value;
+quizList=data.words.filter(w=>(!book||w.book===book)&&(known!=='unknown'||!w.known));
+quizList.sort(()=>Math.random()-.5);
+const count=document.getElementById('quizCount').value;
+if(count!=='all')quizList=quizList.slice(0,Number(count));
+if(!quizList.length){toast('조건에 맞는 단어가 없어.');return}
+quizIndex=0;quizCorrect=0;quizWrong=[];
+document.getElementById('quizSetup').classList.add('hidden');
+document.getElementById('quizResult').classList.add('hidden');
+document.getElementById('wrongList').classList.add('hidden');
+document.getElementById('quizArea').classList.remove('hidden');
+showQuestion();
 }
 function showQuestion(){
-  const w=quizList[quizIndex];quizAnswered=false;
-  const isKoreanQuestion=quizTypeNow==='koen'||quizTypeNow==='koenchoice';
-  const isMultipleChoice=quizTypeNow==='choice'||quizTypeNow==='koenchoice';
-  document.getElementById('quizProgress').textContent=(quizIndex+1)+' / '+quizList.length;
-  document.getElementById('quizScore').textContent='정답 '+quizCorrect;
-  document.getElementById('quizBar').style.width=(quizIndex/quizList.length*100)+'%';
-  document.getElementById('quizQuestion').textContent=isKoreanQuestion?w.meaning:w.english;
-  document.getElementById('quizFeedback').classList.add('hidden');
-  document.getElementById('nextQuestionBtn').classList.add('hidden');
-  document.getElementById('quizInputArea').classList.toggle('hidden',isMultipleChoice);
-  const choices=document.getElementById('quizChoices');choices.innerHTML='';
-  if(isMultipleChoice){
-    const correctAnswer=isKoreanQuestion?w.english:w.meaning;
-    const answerKey=String(correctAnswer).trim().toLowerCase();
-    const uniqueCandidates=[...new Map(data.words.map(x=>isKoreanQuestion?x.english:x.meaning).filter(x=>x&&String(x).trim()).map(x=>[String(x).trim().toLowerCase(),String(x).trim()])).values()];
-    const otherOptions=uniqueCandidates.filter(x=>String(x).trim().toLowerCase()!==answerKey);
-    otherOptions.sort(()=>Math.random()-.5);
-    const options=[correctAnswer,...otherOptions.slice(0,5)];
-    options.sort(()=>Math.random()-.5);
-    options.forEach((option,index)=>{
-      const btn=document.createElement('button');btn.className='choice';btn.textContent=(index+1)+'. '+option;
-      btn.onclick=()=>checkAnswer(option);choices.appendChild(btn);
-    });
-  }
-  document.getElementById('quizAnswer').value='';
+const w=quizList[quizIndex];quizAnswered=false;
+const isKoreanQuestion=quizTypeNow==='koen'||quizTypeNow==='koenchoice';
+const isMultipleChoice=quizTypeNow==='choice'||quizTypeNow==='koenchoice';
+document.getElementById('quizProgress').textContent=(quizIndex+1)+' / '+quizList.length;
+document.getElementById('quizScore').textContent='정답 '+quizCorrect;
+document.getElementById('quizBar').style.width=(quizIndex/quizList.length*100)+'%';
+document.getElementById('quizQuestion').textContent=isKoreanQuestion?w.meaning:w.english;
+document.getElementById('quizFeedback').classList.add('hidden');
+document.getElementById('nextQuestionBtn').classList.add('hidden');
+document.getElementById('quizInputArea').classList.toggle('hidden',isMultipleChoice);
+const choices=document.getElementById('quizChoices');choices.innerHTML='';
+if(isMultipleChoice){
+const correctAnswer=isKoreanQuestion?w.english:w.meaning;
+const answerKey=String(correctAnswer).trim().toLowerCase();
+
+/* 현재 테스트에 출제되는 단어만 보기 후보로 사용 */
+const uniqueCandidates=[...new Map(
+quizList.map(x=>isKoreanQuestion?x.english:x.meaning)
+.filter(x=>x&&String(x).trim())
+.map(x=>[String(x).trim().toLowerCase(),String(x).trim()])
+).values()];
+
+const otherOptions=uniqueCandidates.filter(x=>String(x).trim().toLowerCase()!==answerKey);
+otherOptions.sort(()=>Math.random()-.5);
+const options=[correctAnswer,...otherOptions.slice(0,5)];
+options.sort(()=>Math.random()-.5);
+options.forEach((option,index)=>{
+const btn=document.createElement('button');
+btn.className='choice';
+btn.textContent=(index+1)+'. '+option;
+btn.onclick=()=>checkAnswer(option);
+choices.appendChild(btn);
+});
+}
+document.getElementById('quizAnswer').value='';
 }
 function submitAnswer(){
-  if(quizAnswered)return;
-  const answer=document.getElementById('quizAnswer').value.trim();
-  if(!answer){toast('답을 입력해 줘.');return}
-  checkAnswer(answer);
+if(quizAnswered)return;
+const answer=document.getElementById('quizAnswer').value.trim();
+if(!answer){toast('답을 입력해 줘.');return}
+checkAnswer(answer);
 }
 function checkAnswer(answer){
-  if(quizAnswered)return;quizAnswered=true;
-  const w=quizList[quizIndex];
-  const isKoreanQuestion=quizTypeNow==='koen'||quizTypeNow==='koenchoice';
-  const correct=isKoreanQuestion?w.english:w.meaning;
-  const normalize=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
-  const isCorrect=normalize(answer)===normalize(correct);
-  if(isCorrect)quizCorrect++;
-  else{w.wrong=(w.wrong||0)+1;quizWrong.push({word:w,answer})}
-  data.totalQuestions++;if(isCorrect)data.totalCorrect++;
-  const feedback=document.getElementById('quizFeedback');feedback.classList.remove('hidden');
-  feedback.innerHTML=isCorrect?'<strong style="color:var(--dark)">정답이에요!</strong>':`<strong style="color:var(--red)">아쉬워요.</strong><br><br>정답: <b>${escapeHTML(correct)}</b>`;
-  document.querySelectorAll('.choice').forEach(btn=>{
-    btn.disabled=true;
-    const option=btn.textContent.replace(/^\d+\.\s*/,'');
-    const isThisCorrect=normalize(option)===normalize(correct);
-    const isSelected=normalize(option)===normalize(answer);
-    if(isThisCorrect)btn.classList.add('correct');
-    else if(isSelected&&!isCorrect)btn.classList.add('incorrect');
-  });
-  document.getElementById('nextQuestionBtn').classList.remove('hidden');
-  document.getElementById('quizScore').textContent='정답 '+quizCorrect;
-  saveData();
+if(quizAnswered)return;
+quizAnswered=true;
+const w=quizList[quizIndex];
+const isKoreanQuestion=quizTypeNow==='koen'||quizTypeNow==='koenchoice';
+const correct=isKoreanQuestion?w.english:w.meaning;
+const normalize=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
+const isCorrect=normalize(answer)===normalize(correct);
+if(isCorrect)quizCorrect++;
+else{w.wrong=(w.wrong||0)+1;quizWrong.push({word:w,answer})}
+data.totalQuestions++;
+if(isCorrect)data.totalCorrect++;
+const feedback=document.getElementById('quizFeedback');
+feedback.classList.remove('hidden');
+feedback.innerHTML=isCorrect?'<strong style="color:var(--dark)">정답이에요!</strong>':`<strong style="color:var(--red)">아쉬워요.</strong><br><br>정답: <b>${escapeHTML(correct)}</b>`;
+document.querySelectorAll('.choice').forEach(btn=>{
+btn.disabled=true;
+const option=btn.textContent.replace(/^\d+\.\s*/,'');
+const isThisCorrect=normalize(option)===normalize(correct);
+const isSelected=normalize(option)===normalize(answer);
+if(isThisCorrect)btn.classList.add('correct');
+else if(isSelected&&!isCorrect)btn.classList.add('incorrect');
+});
+document.getElementById('nextQuestionBtn').classList.remove('hidden');
+document.getElementById('quizScore').textContent='정답 '+quizCorrect;
+saveData();
 }
-function nextQuestion(){quizIndex++;if(quizIndex>=quizList.length)finishQuiz();else showQuestion()}
+function nextQuestion(){
+quizIndex++;
+if(quizIndex>=quizList.length)finishQuiz();
+else showQuestion();
+}
 function finishQuiz(){
-  document.getElementById('quizArea').classList.add('hidden');
-  const result=document.getElementById('quizResult');result.classList.remove('hidden');
-  const percent=Math.round(quizCorrect/quizList.length*100);
-  data.history.unshift({date:new Date().toLocaleString('ko-KR'),correct:quizCorrect,total:quizList.length,percent});
-  data.history=data.history.slice(0,30);saveData();
-  result.innerHTML=`<div class="result"><div class="section-title">테스트 완료!</div><strong>${percent}점</strong><div style="font-size:13px;color:var(--muted)">${quizList.length}문제 중 ${quizCorrect}문제 정답</div><div class="progress-bg"><div class="progress" style="width:${percent}%"></div></div><button class="btn full" style="margin-top:22px" onclick="resetQuiz()">다시 테스트하기</button></div>`;
-  const wrong=document.getElementById('wrongList');
-  if(quizWrong.length){
-    wrong.classList.remove('hidden');
-    wrong.innerHTML='<div class="section-title">틀린 문제 복습</div>'+quizWrong.map(x=>`<div class="record-row"><span><b>${escapeHTML(x.word.english)}</b><br><small style="color:var(--muted)">${escapeHTML(x.word.meaning)}</small></span><span style="color:var(--red);font-size:11px">내 답: ${escapeHTML(x.answer)}</span></div>`).join('');
-  }else wrong.classList.add('hidden');
+document.getElementById('quizArea').classList.add('hidden');
+const result=document.getElementById('quizResult');
+result.classList.remove('hidden');
+const percent=Math.round(quizCorrect/quizList.length*100);
+data.history.unshift({date:new Date().toLocaleString('ko-KR'),correct:quizCorrect,total:quizList.length,percent});
+data.history=data.history.slice(0,30);
+saveData();
+result.innerHTML=`<div class="result"><div class="section-title">테스트 완료!</div><strong>${percent}점</strong><div style="font-size:13px;color:var(--muted)">${quizList.length}문제 중 ${quizCorrect}문제 정답</div><div class="progress-bg"><div class="progress" style="width:${percent}%"></div></div><button class="btn full" style="margin-top:22px" onclick="resetQuiz()">다시 테스트하기</button></div>`;
+const wrong=document.getElementById('wrongList');
+if(quizWrong.length){
+wrong.classList.remove('hidden');
+wrong.innerHTML='<div class="section-title">틀린 문제 복습</div>'+quizWrong.map(x=>`<div class="record-row"><span><b>${escapeHTML(x.word.english)}</b><br><small style="color:var(--muted)">${escapeHTML(x.word.meaning)}</small></span><span style="color:var(--red);font-size:11px">내 답: ${escapeHTML(x.answer)}</span></div>`).join('');
+}else wrong.classList.add('hidden');
 }
 function resetQuiz(){
-  document.getElementById('quizSetup').classList.remove('hidden');
-  document.getElementById('quizResult').classList.add('hidden');
-  document.getElementById('wrongList').classList.add('hidden');
+document.getElementById('quizSetup').classList.remove('hidden');
+document.getElementById('quizResult').classList.add('hidden');
+document.getElementById('wrongList').classList.add('hidden');
 }
 
 /* 홈 */
 function renderHome(){
-  const total=data.words.length,known=data.words.filter(w=>w.known).length,unknown=total-known;
-  const percent=total?Math.round(known/total*100):0;
-  document.getElementById('homeTotal').textContent=total;
-  document.getElementById('homeKnown').textContent=known;
-  document.getElementById('homeUnknown').textContent=unknown;
-  document.getElementById('progressText').textContent=percent+'%';
-  document.getElementById('homeProgress').style.width=percent+'%';
-  const recent=[...data.words].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,4);
-  document.getElementById('recentWords').innerHTML=recent.length?recent.map(w=>`<div class="record-row"><span><b>${escapeHTML(w.english)}</b><br><small style="color:var(--muted)">${escapeHTML(w.meaning)}</small></span><span class="badge">${w.known?'암기 완료':'미암기'}</span></div>`).join(''):'<div class="empty">아직 등록한 단어가 없어.</div>';
+const total=data.words.length;
+const known=data.words.filter(w=>w.known).length;
+const unknown=total-known;
+const percent=total?Math.round(known/total*100):0;
+document.getElementById('homeTotal').textContent=total;
+document.getElementById('homeKnown').textContent=known;
+document.getElementById('homeUnknown').textContent=unknown;
+document.getElementById('progressText').textContent=percent+'%';
+document.getElementById('homeProgress').style.width=percent+'%';
+const recent=[...data.words].sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,4);
+document.getElementById('recentWords').innerHTML=recent.length?recent.map(w=>`<div class="record-row"><span><b>${escapeHTML(w.english)}</b><br><small style="color:var(--muted)">${escapeHTML(w.meaning)}</small></span><span class="badge">${w.known?'암기 완료':'미암기'}</span></div>`).join(''):'<div class="empty">아직 등록한 단어가 없어.</div>';
 }
 
 /* 기록 */
 function renderRecords(){
-  const total=data.words.length,known=data.words.filter(w=>w.known).length;
-  const review=data.words.filter(w=>(w.studied||0)>0&&!w.known).length;
-  const accuracy=data.totalQuestions?Math.round(data.totalCorrect/data.totalQuestions*100):0;
-  document.getElementById('recordTotal').textContent=total;
-  document.getElementById('recordKnown').textContent=known;
-  document.getElementById('recordAccuracy').textContent=accuracy+'%';
-  document.getElementById('recordStudied').textContent=data.words.filter(w=>(w.studied||0)>0).length+'개';
-  document.getElementById('recordKnown2').textContent=known+'개';
-  document.getElementById('recordReview').textContent=review+'개';
-  document.getElementById('recordTests').textContent=data.history.length+'회';
-  document.getElementById('recordScore').textContent=data.totalCorrect+' / '+data.totalQuestions;
-  document.getElementById('testHistory').innerHTML=data.history.length?data.history.map(h=>`<div class="record-row"><span>${escapeHTML(h.date)}</span><strong>${h.correct}/${h.total} (${h.percent}점)</strong></div>`).join(''):'<div class="empty">아직 테스트 기록이 없어.</div>';
-  const wrongWords=[...data.words].filter(w=>(w.wrong||0)>0).sort((a,b)=>(b.wrong||0)-(a.wrong||0)).slice(0,10);
-  document.getElementById('wrongWords').innerHTML=wrongWords.length?wrongWords.map(w=>`<div class="record-row"><span><b>${escapeHTML(w.english)}</b><br><small style="color:var(--muted)">${escapeHTML(w.meaning)}</small></span><strong style="color:var(--red)">${w.wrong}회</strong></div>`).join(''):'<div class="empty">틀린 단어가 없어.</div>';
+const total=data.words.length;
+const known=data.words.filter(w=>w.known).length;
+const review=data.words.filter(w=>(w.studied||0)>0&&!w.known).length;
+const accuracy=data.totalQuestions?Math.round(data.totalCorrect/data.totalQuestions*100):0;
+document.getElementById('recordTotal').textContent=total;
+document.getElementById('recordKnown').textContent=known;
+document.getElementById('recordAccuracy').textContent=accuracy+'%';
+document.getElementById('recordStudied').textContent=data.words.filter(w=>(w.studied||0)>0).length+'개';
+document.getElementById('recordKnown2').textContent=known+'개';
+document.getElementById('recordReview').textContent=review+'개';
+document.getElementById('recordTests').textContent=data.history.length+'회';
+document.getElementById('recordScore').textContent=data.totalCorrect+' / '+data.totalQuestions;
+document.getElementById('testHistory').innerHTML=data.history.length?data.history.map(h=>`<div class="record-row"><span>${escapeHTML(h.date)}</span><strong>${h.correct}/${h.total} (${h.percent}점)</strong></div>`).join(''):'<div class="empty">아직 테스트 기록이 없어.</div>';
+const wrongWords=[...data.words].filter(w=>(w.wrong||0)>0).sort((a,b)=>(b.wrong||0)-(a.wrong||0)).slice(0,10);
+document.getElementById('wrongWords').innerHTML=wrongWords.length?wrongWords.map(w=>`<div class="record-row"><span><b>${escapeHTML(w.english)}</b><br><small style="color:var(--muted)">${escapeHTML(w.meaning)}</small></span><strong style="color:var(--red)">${w.wrong}회</strong></div>`).join(''):'<div class="empty">틀린 단어가 없어.</div>';
 }
 
 /* 설정 및 백업 */
 function renderSettings(){document.getElementById('dailyGoal').value=data.settings.goal}
-function saveSettings(){data.settings.goal=Number(document.getElementById('dailyGoal').value);saveData();toast('설정을 저장했어.')}
+function saveSettings(){
+data.settings.goal=Number(document.getElementById('dailyGoal').value);
+saveData();toast('설정을 저장했어.');
+}
 function exportData(){
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');
-  a.href=url;a.download='vocab-note-backup.json';a.click();URL.revokeObjectURL(url);
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='vocab-note-backup.json';
+a.click();URL.revokeObjectURL(url);
 }
 function importData(event){
-  const file=event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const imported=JSON.parse(e.target.result);
-      if(!Array.isArray(imported.words))throw new Error('잘못된 파일');
-      if(!confirm('현재 데이터를 백업 파일의 내용으로 바꿀까?'))return;
-      data={words:imported.words.map(w=>({...w,book:w.book||'기본 단어장'})),history:Array.isArray(imported.history)?imported.history:[],totalCorrect:imported.totalCorrect||0,totalQuestions:imported.totalQuestions||0,settings:{goal:20,...(imported.settings||{})}};
-      saveData();updateAll();toast('백업 파일을 불러왔어.');
-    }catch(err){toast('올바른 백업 파일이 아니야.')}
-    event.target.value='';
-  };
-  reader.readAsText(file);
+const file=event.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=e=>{
+try{
+const imported=JSON.parse(e.target.result);
+if(!Array.isArray(imported.words))throw new Error('잘못된 파일');
+if(!confirm('현재 데이터를 백업 파일의 내용으로 바꿀까?'))return;
+data={
+words:imported.words.map(w=>({...w,book:w.book||'기본 단어장'})),
+history:Array.isArray(imported.history)?imported.history:[],
+totalCorrect:imported.totalCorrect||0,
+totalQuestions:imported.totalQuestions||0,
+settings:{goal:20,...(imported.settings||{})}
+};
+saveData();updateAll();toast('백업 파일을 불러왔어.');
+}catch(err){toast('올바른 백업 파일이 아니야.')}
+event.target.value='';
+};
+reader.readAsText(file);
 }
 function resetAll(){
-  if(!confirm('모든 단어와 학습 기록을 삭제할까?'))return;
-  data={words:[],history:[],totalCorrect:0,totalQuestions:0,settings:{goal:20}};
-  saveData();updateAll();toast('모든 데이터를 초기화했어.');
+if(!confirm('모든 단어와 학습 기록을 삭제할까?'))return;
+data={words:[],history:[],totalCorrect:0,totalQuestions:0,settings:{goal:20}};
+saveData();updateAll();toast('모든 데이터를 초기화했어.');
 }
 function updateAll(){
-  renderHome();renderRecords();
-  if(document.getElementById('words').classList.contains('active'))renderWords();
+renderHome();renderRecords();
+if(document.getElementById('words').classList.contains('active'))renderWords();
 }
-loadData();updateAll();renderSettings();resetForm();
 
-/* 홈 화면 설치를 위한 서비스 워커 등록 */
+loadData();
+updateAll();
+renderSettings();
+resetForm();
+
+/* 서비스 워커 등록 */
 if('serviceWorker'in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.log('Service worker registration failed:',err)));
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./service-worker.js')
+.catch(err=>console.log('Service worker registration failed:',err));
+});
 }
 </script>
 </body>
